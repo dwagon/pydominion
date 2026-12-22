@@ -27,7 +27,7 @@ class Ally_Island_Folk(Ally.Ally):
         ):
             player.output("Having an extra turn")
             player.favors.add(-5)
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
 
 
 ###############################################################################

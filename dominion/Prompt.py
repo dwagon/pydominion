@@ -137,8 +137,8 @@ def buyable_selection(player: "Player", index: int) -> tuple[list[Option], int]:
         details = [player._cost_string(card)]
         if player.game.card_piles[card.pile].embargo_level:
             details.append(f"Embargo {player.game.card_piles[card.pile].embargo_level}")
-        if player.game.card_piles[card.pile].getVP():
-            details.append(f"Gathered {player.game.card_piles[card.name].getVP()} VP")
+        if player.game.card_piles[card.pile].get_vp():
+            details.append(f"Gathered {player.game.card_piles[card.name].get_vp()} VP")
         details.append(card.get_cardtype_repr())
         details.append(f"{len(player.game.card_piles[card.pile])} left")
         for tkn in player.which_token(card.name):

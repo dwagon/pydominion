@@ -25,7 +25,7 @@ class Card_Outpost(Card.Card):
     def hook_end_turn(self, game: "Game.Game", player: "Player.Player") -> None:
         if player.newhandsize == 3:
             player.output("Having a second turn due to Output")
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
         else:
             player.output("Already had one extra turn")
 

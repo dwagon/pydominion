@@ -18,7 +18,7 @@ class Card_WildHunt(Card.Card):
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
         try:
-            curr_vp = game.card_piles["Wild Hunt"].getVP()
+            curr_vp = game.card_piles["Wild Hunt"].get_vp()
         except KeyError:  # pragma: no coverage
             curr_vp = 0
         if player.plr_choose_options(
@@ -31,14 +31,14 @@ class Card_WildHunt(Card.Card):
         ):
             player.pickup_cards(3)
             if "Wild Hunt" in game.card_piles:  # Riverboat requires this check
-                game.card_piles["Wild Hunt"].addVP()
+                game.card_piles["Wild Hunt"].add_vp()
         else:
             try:
                 player.gain_card("Estate")
             except NoCardException:
                 player.output("No more Estates")
             try:
-                score = game.card_piles["Wild Hunt"].drainVP()
+                score = game.card_piles["Wild Hunt"].drain_vp()
                 player.output(f"Gaining {score} VP from Wild Hunt")
                 player.add_score("Wild Hunt", score)
             except KeyError:  # pragma: no coverage
@@ -59,12 +59,12 @@ class Test_WildHunt(unittest.TestCase):
         self.plr.test_input = ["Cards"]
         self.plr.play_card(self.card)
         self.assertEqual(self.plr.piles[Piles.HAND].size(), 5 + 3)
-        self.assertEqual(self.g.card_piles["Wild Hunt"].getVP(), 1)
+        self.assertEqual(self.g.card_piles["Wild Hunt"].get_vp(), 1)
 
     def test_play_take(self) -> None:
         """Play a Wild Hunt and take the score"""
         self.plr.test_input = ["Gain"]
-        self.g.card_piles["Wild Hunt"].addVP(3)
+        self.g.card_piles["Wild Hunt"].add_vp(3)
         self.plr.play_card(self.card)
         self.assertEqual(self.plr.piles[Piles.HAND].size(), 5)
         self.assertIn("Estate", self.plr.piles[Piles.DISCARD])

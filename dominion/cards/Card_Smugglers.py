@@ -16,7 +16,7 @@ class Card_Smugglers(Card.Card):
         self.cost = 3
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
-        plr = game.playerToRight(player)
+        plr = game.player_to_right(player)
         if cards := [_ for _ in plr.stats["bought"] if _.cost <= 6]:
             if card := player.card_sel(cardsrc=cards):
                 try:

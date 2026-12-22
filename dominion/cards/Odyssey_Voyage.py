@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-""" http://wiki.dominionstrategy.com/index.php/Voyage"""
+"""http://wiki.dominionstrategy.com/index.php/Voyage"""
 
 import unittest
 
@@ -36,7 +36,7 @@ class Card_Voyage(Card.Card):
             player.output("Having a second turn due to Voyage")
             player.limits[Limits.PLAY] = 3
             self._take_turn = False
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
 
 
 ###############################################################################

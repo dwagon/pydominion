@@ -36,17 +36,17 @@ class CardPile:
             card.debug = True
 
     ##########################################################################
-    def addVP(self, num: int = 1) -> None:
+    def add_vp(self, num: int = 1) -> None:
         """Add VP to a pile"""
         self.gatheredvp += num
 
     ##########################################################################
-    def getVP(self) -> int:
+    def get_vp(self) -> int:
         """Get the VP on a pile"""
         return self.gatheredvp
 
     ##########################################################################
-    def drainVP(self) -> int:
+    def drain_vp(self) -> int:
         """Remove all VP from a pile"""
         num = self.gatheredvp
         self.gatheredvp = 0
@@ -70,15 +70,10 @@ class CardPile:
         self.embargo_level += 1
 
     ###########################################################################
-    def __lt__(self, other_card_pile: Self) -> bool:
-        self_name = self.cards[-1].name
-        if other_card_pile.cards:
-            other_name = other_card_pile.cards[-1].name
-        else:
-            try:
-                other_name = other_card_pile.cards[-1].name
-            except IndexError:
-                other_name = "ZZZZ"
+    def __lt__(self, other: Self) -> bool:
+        """Compare cardpiles by name for sorting"""
+        self_name = self.cards[-1].name if self.cards else "ZZZZ"
+        other_name = other.cards[-1].name if other.cards else "ZZZZ"
         return self_name < other_name
 
     ###########################################################################
@@ -96,14 +91,14 @@ class CardPile:
     def remove(self, name: str = "") -> Optional["Card"]:
         """Remove a card from the card pile"""
         if not name:
-            try:
-                return self.cards.pop()
-            except IndexError:
+            if self.is_empty():
                 raise NoCardException
-        for card in self.cards:
+            return self.cards.pop()
+
+        for index, card in enumerate(self.cards):
             if card.name == name:
-                self.cards.remove(card)
-                return card
+                return self.cards.pop(index)
+
         return None
 
     ###########################################################################
@@ -138,15 +133,12 @@ class CardPile:
         if self.is_empty():
             return
         top_card_name = self.top_card()
-        count = 0
-        while True:
-            count += 1
+        for _ in range(len(self.cards)):
             if self.top_card() != top_card_name:
                 break
-            if next_card := self.remove():
-                self.add(next_card)
-            if count > 20:  # Only one sort of card in deck
-                break
+            card = self.remove()
+            if card is not None:
+                self.add(card)
 
     ###########################################################################
     def dump(self, name: str = "") -> None:

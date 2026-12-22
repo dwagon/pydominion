@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Mission"""
+
 import unittest
 
 from dominion import Card, Game, Event, Limits, Player
@@ -21,7 +22,7 @@ class Event_Mission(Event.Event):
 
     def hook_end_turn(self, game: "Game.Game", player: "Player.Player") -> None:
         if game.last_turn(player):
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
             player.limits[Limits.BUY] = 0
 
 

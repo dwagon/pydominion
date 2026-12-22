@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """All the Player based stuff"""
+
 # pylint: disable=too-many-instance-attributes, too-many-public-methods
 from __future__ import annotations
 
@@ -829,7 +830,7 @@ class Player:
     ###########################################################################
     def _defer_start_turn(self) -> None:
         """Perform the defer-pile cards at the start of the turn"""
-        for card in self.piles[Piles.DEFER]:
+        for card in list(self.piles[Piles.DEFER]):
             self.output(f"Playing deferred {card}")
             self.currcards.append(card)
             self.move_card(card, Piles.HAND)
@@ -839,7 +840,7 @@ class Player:
     ###########################################################################
     def _duration_start_turn(self) -> None:
         """Perform the duration pile at the start of the turn"""
-        for card in self.piles[Piles.DURATION]:
+        for card in list(self.piles[Piles.DURATION]):
             options: dict[OptionKeys, Any] = {OptionKeys.DESTINATION: Piles.PLAYED}
             if not card.permanent:
                 self.output(f"Playing {card} from duration pile")
@@ -1248,9 +1249,7 @@ class Player:
         count = 0
         if not self.piles[Piles.EXILE]:
             return 0
-        for card in self.piles[Piles.EXILE]:
-            if card is None:
-                break
+        for card in list(self.piles[Piles.EXILE]):
             if card.name == cardname:
                 self.move_card(card, Piles.DISCARD)
                 count += 1
@@ -1471,11 +1470,12 @@ class Player:
         if self.coins.get() < project.cost:
             self.output(f"Need {project.cost} coins to buy this project")
             return
+        if not self.assign_project(project.name):
+            return
         self.buys -= 1
         self.coins -= project.cost
         self.debt += project.debtcost
         self.buys += project.buys
-        self.assign_project(project.name)
 
     ###########################################################################
     def perform_event(self, event: Event) -> bool:

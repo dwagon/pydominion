@@ -28,7 +28,7 @@ class Card_Monkey(Card.Card):
         card: Card.Card,
     ) -> dict[OptionKeys, Any]:
         """Until your next turn, when the player to your right gains a card, +1 Card"""
-        if player == game.playerToRight(owner):
+        if player == game.player_to_right(owner):
             owner.pickup_cards(1)
         return {}
 

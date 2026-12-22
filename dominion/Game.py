@@ -89,11 +89,10 @@ class Game:
     ###########################################################################
     def reveal_prophecy(self) -> None:
         """Prophecy has been enacted - make it active"""
-        if self.prophecy is not None:
+        if self.prophecy is not None or self.inactive_prophecy is None:
             return
-        self.output(f"Prophecy {self.inactive_prophecy.name} is now active")
         self.prophecy = self.inactive_prophecy
-        assert self.prophecy is not None
+        self.output(f"Prophecy {self.prophecy.name} is now active")
         self.prophecy.hook_reveal_prophecy(self)
 
     ###########################################################################
@@ -230,8 +229,9 @@ class Game:
         """Receive a hex"""
         if not self.hexes:
             self.cleanup_hexes()
-        hx = self.hexes.pop()
-        return hx
+        if not self.hexes:
+            return None
+        return self.hexes.pop()
 
     ###########################################################################
     def cleanup_hexes(self) -> None:
@@ -262,13 +262,13 @@ class Game:
     ###########################################################################
     def cleanup_boons(self) -> None:
         """TODO"""
-        for boon in self.retained_boons[:]:
-            self.discarded_boons.append(boon)
-        self.retained_boons = []
-        for boon in self.discarded_boons[:]:
-            self.boons.append(boon)
+        self.discarded_boons.extend(self.retained_boons)
+        self.retained_boons.clear()
+
+        self.boons.extend(self.discarded_boons)
+        self.discarded_boons.clear()
+
         random.shuffle(self.boons)
-        self.discarded_boons = []
 
     ###########################################################################
     def discard_boon(self, boon: Boon) -> None:
@@ -311,15 +311,15 @@ class Game:
     def player_to_left(self, plr: Player) -> Player:
         """Return the player to the 'left' of the one specified"""
         players = self.player_list()
-        place = players.index(plr) - 1
-        return players[place]
+        place = players.index(plr)
+        return players[(place - 1) % len(players)]
 
     ###########################################################################
-    def playerToRight(self, plr: Player) -> Player:
+    def player_to_right(self, plr: Player) -> Player:
         """Return the player to the 'right' of the one specified"""
         players = self.player_list()
-        place = (players.index(plr) + 1) % len(players)
-        return players[place]
+        place = players.index(plr)
+        return players[(place + 1) % len(players)]
 
     ###########################################################################
     def whoWon(self) -> dict[str, int]:

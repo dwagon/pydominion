@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Mountain_Pass"""
+
 import unittest
 from typing import Any, Optional
 
@@ -32,7 +33,7 @@ class Landmark_Mountain_Pass(Landmark.Landmark):
         curr_bid = 0
         winning_plr: Optional[Player.Player] = None
         while True:
-            plr = game.playerToRight(plr)
+            plr = game.player_to_right(plr)
             opts = generate_bids(curr_bid)
             bid = plr.plr_choose_options("What to bid for 8VP?", *opts)
             if bid > curr_bid:

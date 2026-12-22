@@ -19,7 +19,7 @@ class Event_Seize_the_Day(Event.Event):
     def special(self, game: Game.Game, player: Player.Player) -> None:
         if not SEIZE in player.specials:
             player.specials[SEIZE] = True
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
         else:
             player.output("Can only play this once per game")
 

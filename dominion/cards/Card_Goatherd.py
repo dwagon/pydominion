@@ -20,7 +20,7 @@ class Card_Goatherd(Card.Card):
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
         player.plr_trash_card()
-        ptr = game.playerToRight(player)
+        ptr = game.player_to_right(player)
         ctr = len(ptr.stats["trashed"])
         if ctr:
             player.output(f"Picking up {ctr} cards")

@@ -68,6 +68,8 @@ def use_shelters_in_game(game: "Game", allow_shelters: bool, specified: list[str
     non_base_cards = [
         _ for _ in game.card_piles.keys() if _ in game.card_instances and not game.card_instances[_].basecard
     ]
+    if not non_base_cards:
+        return False
     card = game.card_instances[random.choice(non_base_cards)]
     if card.base == CardExpansion.DARKAGES:
         return True
@@ -563,6 +565,9 @@ def load_non_kingdom_cards(
     available = game.get_available_cards(cardtype)
     # Specified cards
     if specified is not None:
+        if len(specified) != len(set(specified)):
+            print(f"Specified has duplicates {specified}")
+            sys.exit(1)
         names = good_names(game, specified, cardtype)
         for nkc in names:
             dest[nkc] = instantiate_non_kingdom_card(game, cardtype, nkc)
@@ -647,7 +652,7 @@ def load_decks(game: "Game", initcards: list[str], numstacks: int) -> None:
         base_cards.append("Platinum")
     for card in base_cards:
         use_card_pile(game, base_cards[:], card, force=True, card_type="BaseCard")
-    available = game.get_available_cards()
+    available = [card for card in game.get_available_cards() if card not in INIT_CARDS[Keys.BAD_CARDS]]
     unfilled = numstacks
     found_all = True
     for crd in initcards:
@@ -668,8 +673,6 @@ def load_decks(game: "Game", initcards: list[str], numstacks: int) -> None:
             # Not enough cards to fill the hand - almost certainly in a test
             break
         crd = random.choice(available)
-        if crd in INIT_CARDS[Keys.BAD_CARDS]:
-            continue
         unfilled -= use_card_pile(game, available, crd)
 
     check_card_requirements(game)
