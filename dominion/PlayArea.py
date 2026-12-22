@@ -25,7 +25,7 @@ class PlayArea:
         self.game: Optional[Game.Game] = game
         if initial is None:
             initial = []
-        self._cards: list[Card] = initial
+        self._cards: list[Card] = list(initial) if initial else []
 
     ###########################################################################
     def __repr__(self) -> str:
@@ -110,7 +110,10 @@ class PlayArea:
     ###########################################################################
     def next_card(self) -> Card:
         """Take the next card of the play area"""
-        return self._cards.pop()
+        try:
+            return self._cards.pop()
+        except IndexError as e:
+            raise NoCardException from e
 
     ###########################################################################
     def top_card(self) -> Card:
@@ -122,12 +125,12 @@ class PlayArea:
 
     ###########################################################################
     def empty(self) -> None:
-        self._cards = []
+        self._cards.clear()
 
     ###########################################################################
     def count(self, card: Card | str) -> int:
-        cname = card.name if hasattr(card, "name") else card
-        return [_.name for _ in self._cards].count(cname)
+        name = card.name if hasattr(card, "name") else card
+        return sum(1 for c in self._cards if c.name == name)
 
     ###########################################################################
     def is_empty(self) -> bool:
@@ -151,7 +154,7 @@ class PlayArea:
         elif isinstance(a, Card):
             x.append(a)
         else:
-            sys.stderr.write(f"Unhandled __add__ operand: {type(a)}\n")
+            raise TypeError(f"Unhandled __add__ operand: {type(a)}\n")
         return PlayArea("", self.game, x)
 
     ###########################################################################

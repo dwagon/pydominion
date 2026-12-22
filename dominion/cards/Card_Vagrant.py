@@ -26,7 +26,7 @@ class Card_Vagrant(Card.Card):
         except NoCardException:
             return
         player.reveal_card(card)
-        if card.isVictory() or card.isRuin() or card.isShelter() or card.name == "Ruins":
+        if card.isCurse() or card.isRuin() or card.isShelter() or card.isVictory():
             player.add_card(card, Piles.HAND)
             player.output(f"Adding {card} to hand")
         else:
@@ -37,7 +37,7 @@ class Card_Vagrant(Card.Card):
 ###############################################################################
 class Test_Vagrant(unittest.TestCase):
     def setUp(self) -> None:
-        self.g = Game.TestGame(numplayers=1, initcards=["Vagrant"])
+        self.g = Game.TestGame(numplayers=1, initcards=["Vagrant", "Curse"])
         self.g.start_game()
         self.plr = self.g.player_list()[0]
         self.card = self.g.get_card_from_pile("Vagrant")
@@ -49,6 +49,7 @@ class Test_Vagrant(unittest.TestCase):
         self.plr.play_card(self.card)
         self.assertEqual(self.plr.actions.get(), 1)
         self.assertEqual(self.plr.piles[Piles.HAND].size(), 6)
+        self.assertNotIn("Gold", self.plr.piles[Piles.HAND])
         card = self.plr.next_card()
         assert card is not None
         self.assertEqual(card.name, "Silver")
@@ -60,6 +61,14 @@ class Test_Vagrant(unittest.TestCase):
         self.assertEqual(self.plr.actions.get(), 1)
         self.assertEqual(self.plr.piles[Piles.HAND].size(), 7)
         self.assertIn("Province", self.plr.piles[Piles.HAND])
+
+    def test_play_curse(self) -> None:
+        """Play the vagrant with an exciting curse card"""
+        self.plr.piles[Piles.DECK].set("Estate", "Curse", "Duchy")
+        self.plr.play_card(self.card)
+        self.assertEqual(self.plr.actions.get(), 1)
+        self.assertEqual(self.plr.piles[Piles.HAND].size(), 7)
+        self.assertIn("Curse", self.plr.piles[Piles.HAND])
 
 
 ###############################################################################

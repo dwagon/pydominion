@@ -24,7 +24,7 @@ class Event_Journey(Event.Event):
 
     def hook_end_turn(self, game: "Game.Game", player: "Player.Player") -> None:
         if not game.last_turn(player):
-            game.current_player = game.playerToRight(player)
+            game.current_player = game.player_to_right(player)
 
 
 ###############################################################################

@@ -22,20 +22,16 @@ class Card_TreasureHunter(Card.Card):
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
         """Gain a Silver per card the player to your right gained in his last turn"""
-        righty = game.playerToRight(player)
+        righty = game.player_to_right(player)
         num_silver = len(righty.stats["gained"])
-        player.output(
-            f"Gaining {num_silver} silvers as {righty} gained {num_silver} cards"
-        )
+        player.output(f"Gaining {num_silver} silvers as {righty} gained {num_silver} cards")
         for _ in range(num_silver):
             try:
                 player.gain_card("Silver")
             except NoCardException:  # pragma: no coverage
                 player.output("No more Silvers")
 
-    def hook_discard_this_card(
-        self, game: Game.Game, player: Player.Player, source: PlayArea.PlayArea
-    ) -> None:
+    def hook_discard_this_card(self, game: Game.Game, player: Player.Player, source: PlayArea.PlayArea) -> None:
         """Replace with Warrior"""
         player.replace_traveller(self, "Warrior")
 
