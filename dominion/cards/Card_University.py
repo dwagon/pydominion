@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/University"""
+
 import unittest
 
 from dominion import Game, Card, Piles, Player
@@ -33,14 +34,15 @@ class TestUniversity(unittest.TestCase):
             numplayers=1,
             initcards=["University"],
             badcards=[
-                "Inn",
                 "Berserker",
-                "Death Cart",
                 "Blessed Village",
                 "Cursed Village",
-                "Experiment",
+                "Death Cart",
                 "Ducat",
+                "Experiment",
+                "Farmhands",
                 "Hostelry",
+                "Inn",
             ],
         )
         self.g.start_game()
