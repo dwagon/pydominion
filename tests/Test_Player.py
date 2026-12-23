@@ -254,6 +254,7 @@ class TestCardsAffordable(unittest.TestCase):
             numplayers=1,
             initcards=["Vineyard"],
             badcards=[
+                "Animal Fair",
                 "Werewolf",
                 "Cursed Village",
                 "Leprechaun",
