@@ -191,6 +191,61 @@ class TestPlayOnce(unittest.TestCase):
 
 
 ###############################################################################
+class TestGetBuyable(unittest.TestCase):
+    """Test _get_buyable function"""
+
+    def setUp(self) -> None:
+        self.game = Game.TestGame(
+            numplayers=1,
+            initcards=["Vineyard", "Alchemist", "Artist"],
+            badcards=[
+                "Werewolf",
+                "Cursed Village",
+                "Leprechaun",
+                "Skulk",
+                "Tormentor",
+                "Vampire",
+                "Bridge Troll",
+                "Highway",
+                "Fisherman",
+                "Souk",
+            ],
+        )
+        self.game.start_game()
+        self.plr = self.game.player_list()[0]
+
+    def test_no_potions(self) -> None:
+        ans = self.plr._get_buyable(cost=3, modifier="less")
+        self.assertNotIn("Alchemist", [_.name for _ in ans])
+        self.assertIn("Silver", [_.name for _ in ans])
+
+    def test_no_potions_ignore_postcost(self) -> None:
+        ans = self.plr._get_buyable(cost=3, modifier="less", ignore_potcost=True)
+        self.assertIn("Alchemist", [_.name for _ in ans])
+        self.assertIn("Silver", [_.name for _ in ans])
+
+    def test_potions(self) -> None:
+        potion = self.game.get_card_from_pile("Potion")
+        self.plr.add_card(potion, Piles.HAND)
+        ans = self.plr._get_buyable(cost=3, modifier="less")
+        self.assertIn("Alchemist", [_.name for _ in ans])
+        self.assertIn("Silver", [_.name for _ in ans])
+
+    def test_ignore_debt(self) -> None:
+        ans = self.plr._get_buyable(cost=3, modifier="less")
+        self.assertNotIn("Artist", [_.name for _ in ans])
+
+        ans = self.plr._get_buyable(cost=3, modifier="less", ignore_debt=True)
+        self.assertIn("Artist", [_.name for _ in ans])
+
+    def test_exclude(self) -> None:
+        ans = self.plr._get_buyable(cost=3, modifier="equal")
+        self.assertIn("Silver", [_.name for _ in ans])
+        ans = self.plr._get_buyable(cost=3, modifier="equal", exclude=["Silver"])
+        self.assertNotIn("Silver", [_.name for _ in ans])
+
+
+###############################################################################
 class TestCardsAffordable(unittest.TestCase):
     """Test the cards_affordable functionality"""
 
