@@ -962,7 +962,7 @@ class Player:
     ###########################################################################
     def _spend_all_cards(self) -> None:
         """Spend all treasure cards in hand"""
-        for card in self.piles[Piles.HAND]:
+        for card in list(self.piles[Piles.HAND]):
             # Contents of hand can change as they are played
             if card.isTreasure() and card in self.piles[Piles.HAND]:
                 self.play_card(card, cost_action=False)
