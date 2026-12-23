@@ -1028,13 +1028,18 @@ class Player:
         # Cards should already be in Played so no need to move the there
 
     ###########################################################################
-    def _play_limit(self) -> bool:
+    def _play_limit_check(self) -> bool:
         """Did we hit limits on number of cards we can play - False if we can't play"""
         if self.limits[Limits.PLAY] is not None:
             if self.limits[Limits.PLAY] <= 0:
                 return False
-            self.limits[Limits.PLAY] -= 1
         return True
+
+    ###########################################################################
+    def _play_limit(self):
+        """Use up the play limit if we are using them"""
+        if self.limits[Limits.PLAY] is not None:
+            self.limits[Limits.PLAY] -= 1
 
     ###########################################################################
     def _play_enough_actions(self, card: Card, cost_action: bool) -> bool:
@@ -1060,7 +1065,7 @@ class Player:
             OptionKeys.SKIP_CARD: False,
             OptionKeys.DISCARD: discard,
         }
-        if not self._play_limit():
+        if not self._play_limit_check():
             self.output(f"Can't play {card} due to limits in number of plays")
             return
         self.debug(card, f"play_card({card=}, {discard=}, {cost_action=})")
@@ -1069,6 +1074,7 @@ class Player:
             return
 
         self.output(f"Playing {card}")
+        self._play_limit()
         self.currcards.append(card)
         options |= self._hook_pre_play(card)
         options |= self.hook_all_players_pre_play(card)
@@ -1257,7 +1263,7 @@ class Player:
 
     ###########################################################################
     def overpay(self, card: Card) -> None:
-        """http://wiki.dominionstrategy.com/index.php/Overpay"""
+        """https://wiki.dominionstrategy.com/index.php/Overpay"""
         options = [(f"Spend {i} more", i) for i in range(self.coins.get() + 1)]
         ans = self.plr_choose_options("How much do you wish to overpay?", *options)
         if ans > 0:
