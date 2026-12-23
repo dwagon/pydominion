@@ -1,5 +1,5 @@
 ---
-name: Lint
+name: flake8
 
 on:
   push:
@@ -7,13 +7,13 @@ on:
       - '*.py'
 
 jobs:
-  flake8_py3:
+  flake8:
     runs-on: ubuntu-latest
     steps:
       - name: Setup Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v7
         with:
-          python-version: 3.11
+          python-version: 3.15
       - name: Checkout PyTorch
         uses: actions/checkout@master
       - name: Install flake8
