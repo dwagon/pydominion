@@ -1549,7 +1549,7 @@ class Player:
             cost = self.card_cost(card)
             if not self.select_by_type(card, types):
                 continue
-            if not card.purchasable:
+            if not card.purchasable or not card.insupply:
                 continue
             if not debt_ok and card.debtcost > 0:
                 continue
