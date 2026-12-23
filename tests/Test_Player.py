@@ -294,7 +294,7 @@ class TestCardsAffordable(unittest.TestCase):
         """Test cards over a cost"""
         price = 4
         try:
-            ans = self.plr.cards_over(price)
+            ans = self.plr.cards_over(price, debt_ok=False)
             for a in ans:
                 self.assertGreater(a.cost, price, f"{a} {a.cost}")
             self.assertIn("Gold", [_.name for _ in ans])
