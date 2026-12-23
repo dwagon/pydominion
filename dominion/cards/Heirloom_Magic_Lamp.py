@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Magic_Lamp"""
+
 import unittest
 
 from dominion import Game, Card, Piles, Player
@@ -20,6 +21,7 @@ class Card_Magic_Lamp(Card.Card):
         self.cost = 0
         self.coin = 1
         self.purchasable = False
+        self.insupply = False
         self.required_cards = [("Card", "Wish")]
 
     def special(self, game: "Game.Game", player: "Player.Player") -> None:

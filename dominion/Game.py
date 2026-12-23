@@ -205,14 +205,13 @@ class Game:
     ###########################################################################
     def isGameOver(self) -> bool:
         """is the game over:
-        3 piles are empty
+        3 piles are empty (4 piles if 5 or more players)
         or the Colony pile is in use and empty
         or if the Colony pile isn't in use - then the Province pile is empty"""
-        empties = []
-        for pile_name, pile in self.card_piles.items():
-            if pile.is_empty():
-                empties.append(pile_name)
-        if len(empties) >= 3:
+        empties = [
+            name for name, pile in self.get_card_piles() if pile.is_empty() and self.card_instances[name].insupply
+        ]
+        if len(empties) >= (4 if self.numplayers >= 5 else 3):
             self.output(f"Game Over: {', '.join(empties)} piles are empty")
             return True
         if "Colony" in self.card_piles:

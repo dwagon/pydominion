@@ -17,11 +17,10 @@ class Card_Haunted_Mirror(Card.Card):
         self.cost = 0
         self.coin = 1
         self.required_cards = [("Card", "Ghost")]
+        self.insupply = False
         self.purchasable = False
 
-    def hook_trash_this_card(
-        self, game: Game.Game, player: Player.Player
-    ) -> dict[OptionKeys, Any]:
+    def hook_trash_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, Any]:
         ac = [_ for _ in player.piles[Piles.HAND] if _.isAction()]
         if not ac:
             player.output("No action cards in hand, no effect")

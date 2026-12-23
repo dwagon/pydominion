@@ -1,5 +1,6 @@
 #!/usr/bin/env python
-""" https://wiki.dominionstrategy.com/index.php/Spoils"""
+"""https://wiki.dominionstrategy.com/index.php/Spoils"""
+
 import unittest
 
 from dominion import Game, Card, Piles, Player
@@ -13,6 +14,7 @@ class Card_Spoils(Card.Card):
         self.base = Card.CardExpansion.DARKAGES
         self.desc = "+3 coin. When you play this, return it to the Spoils pile."
         self.basecard = True
+        self.insupply = False
         self.purchasable = False
         self.name = "Spoils"
         self.cost = 0

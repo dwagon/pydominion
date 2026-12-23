@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Pasture"""
+
 import unittest
 
 from dominion import Game, Card, Piles
@@ -21,6 +22,7 @@ class Card_Pasture(Card.Card):
         self.name = "Pasture"
         self.cost = 2
         self.coin = 1
+        self.insupply = False
         self.purchasable = False
 
     def special_score(self, game, player):
