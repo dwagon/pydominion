@@ -17,6 +17,7 @@ class Card_Goat(Card.Card):
         self.name = "Goat"
         self.cost = 2
         self.coin = 1
+        self.insupply = False
         self.purchasable = False
 
     def special(self, game: Game.Game, player: Player.Player) -> None:

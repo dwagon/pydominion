@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Pouch"""
+
 import unittest
 
 from dominion import Game, Piles, Card
@@ -18,6 +19,7 @@ class Card_Pouch(Card.Card):
         self.cost = 2
         self.coin = 1
         self.buys = 1
+        self.insupply = False
         self.purchasable = False
 
 

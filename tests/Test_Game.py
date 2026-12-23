@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Test the Game module"""
+
 # pylint: disable=invalid-name, protected-access, fixme
 
 import unittest
@@ -128,6 +129,27 @@ class TestGameOver(unittest.TestCase):
         while self.g.card_piles["Silver"]:
             self.plr.gain_card("Silver")
         self.assertFalse(self.g.isGameOver())
+
+    def test_non_supply_stacks(self) -> None:
+        """Empty piles outside the Supply don't end the game"""
+        g = Game.TestGame(numplayers=2, initcards=["Page", "Bandit Camp", "Supplies"])
+        g.start_game()
+        for name in ("Soldier", "Spoils", "Horse"):
+            while g.card_piles[name]:
+                g.card_piles[name].remove()
+        self.assertFalse(g.isGameOver())
+
+    def test_five_players(self) -> None:
+        """With five or more players it takes four empty piles"""
+        g = Game.TestGame(numplayers=5)
+        g.start_game()
+        for name in ("Estate", "Copper", "Silver"):
+            while g.card_piles[name]:
+                g.card_piles[name].remove()
+        self.assertFalse(g.isGameOver())
+        while g.card_piles["Gold"]:
+            g.card_piles["Gold"].remove()
+        self.assertTrue(g.isGameOver())
 
 
 ###############################################################################

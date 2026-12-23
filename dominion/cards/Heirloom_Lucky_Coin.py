@@ -1,6 +1,7 @@
 #!/usr/bin/env python
 
 import unittest
+
 from dominion import Game, Card, Piles, Player, NoCardException
 
 
@@ -14,6 +15,7 @@ class Card_LuckyCoin(Card.Card):
         self.name = "Lucky Coin"
         self.cost = 4
         self.coin = 1
+        self.insupply = False
         self.purchasable = False
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
