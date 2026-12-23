@@ -1573,11 +1573,7 @@ class Player:
 
     ###########################################################################
     def cards_under(
-        self,
-        coin: int,
-        num_potions: int = 0,
-        types: Optional[dict[CardType, bool]] = None,
-        debt_ok: bool = False,
+        self, coin: int, num_potions: int = 0, types: Optional[dict[CardType, bool]] = None, debt_ok: bool = True
     ) -> list[Card]:
         """Return the list of cards for under cost"""
         return self.cards_affordable(operator.le, coin, num_potions, types, debt_ok)
@@ -1588,7 +1584,7 @@ class Player:
         coin: int,
         num_potions: int = 0,
         types: Optional[dict[CardType, bool]] = None,
-        debt_ok: bool = False,
+        debt_ok: bool = True,
     ) -> list[Card]:
         """Return the list of cards that are exactly cost"""
         return self.cards_affordable(operator.eq, coin, num_potions, types, debt_ok)
@@ -1599,7 +1595,7 @@ class Player:
         coin: int,
         num_potions: int = 0,
         types: Optional[dict[CardType, bool]] = None,
-        debt_ok: bool = False,
+        debt_ok: bool = True,
     ) -> list[Card]:
         """Return the list of cards that cost more than"""
         return self.cards_affordable(operator.gt, coin, num_potions, types, debt_ok)
@@ -1775,18 +1771,21 @@ class Player:
         buyable: list[Card] = []
         assert modifier in ("less", "equal", "greater")
         types = self._type_selector(types)
+        num_potions = self.piles[Piles.HAND].count("Potion")
+        if kwargs.get("ignore_potcost", False):
+            num_potions = 1
         match modifier:
             case "less":
-                buyable = self.cards_under(cost, types=types)
+                buyable = self.cards_under(cost, types=types, num_potions=num_potions)
             case "equal":
-                buyable = self.cards_worth(cost, types=types)
+                buyable = self.cards_worth(cost, types=types, num_potions=num_potions)
             case "greater":
-                buyable = self.cards_over(cost, types=types)
+                buyable = self.cards_over(cost, types=types, num_potions=num_potions)
+            case _:  # pragma: no cover
+                raise AssertionError(f"{modifier=} not supported")
         buyable = [_ for _ in buyable if _.purchasable]
         if not kwargs.get("ignore_debt", False):
             buyable = [_ for _ in buyable if not _.debtcost]
-        if not kwargs.get("ignore_potcost", False):
-            buyable = [_ for _ in buyable if not _.potcost]
         buyable = [_ for _ in buyable if _.name not in kwargs.get("exclude", [])]
         return buyable
 
