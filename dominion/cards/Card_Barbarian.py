@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Barbarian"""
+"""https://wiki.dominionstrategy.com/index.php/Barbarian"""
 
 import unittest
 from typing import Optional
@@ -32,18 +32,20 @@ class Card_Barbarian(Card.Card):
 def _barbarian_attack(game: Game.Game, attacker: Player.Player, victim: Player.Player) -> None:
     """Do the barbarian attack"""
     if victim_card := _barbarian_trash(victim, attacker):
-        if victim_card.cost < 3:
-            try:
-                victim.gain_card("Curse")
-            except NoCardException:
-                attacker.output("No more Curses")
+        if victim_card.cost >= 3:
+            if cards := _available_cards(game, victim_card):
+                barbarian_victim_gain_card(victim, cards)
+            else:
+                victim.output("No suitable cards to gain")
+            return
+        try:
+            victim.gain_card("Curse")
+            victim.output(f"Gained a Curse from {attacker}'s Barbarian")
+            return
+        except NoCardException:
+            attacker.output("No more Curses")
     else:
         return
-
-    if cards := _available_cards(game, victim_card):
-        barbarian_victim_gain_card(victim, cards)
-    else:
-        victim.output("No suitable cards")
 
 
 ###############################################################################
@@ -53,6 +55,7 @@ def barbarian_victim_gain_card(victim: Player.Player, cards: list[str]):
     if gain_card := victim.plr_choose_options("Gain a cheaper card", *options):
         try:
             victim.gain_card(gain_card, Piles.DISCARD)
+            victim.output(f"Gained a {gain_card} to replace the lost one")
         except NoCardException:
             victim.output(f"No more {gain_card}")
 
@@ -73,6 +76,7 @@ def _available_cards(game: Game.Game, victim_card: Card.Card) -> list[str]:
 def _barbarian_trash(victim: Player.Player, attacker: Player.Player) -> Optional[Card.Card]:
     try:
         victim_card = victim.top_card()
+        attacker.output(f"{victim} has no cards to trash!")
     except NoCardException:
         return None
     victim.output(f"{attacker}'s Barbarian: Trashes your {victim_card}")
@@ -83,30 +87,28 @@ def _barbarian_trash(victim: Player.Player, attacker: Player.Player) -> Optional
 ###############################################################################
 def _card_types(card: Card.Card) -> set[Card.CardType]:
     """Return a set of the cards card types"""
-    if isinstance(card.cardtype, list):
-        return set(card.cardtype)
-    return {card.cardtype}
+    return set(card.cardtype)
 
 
 ###############################################################################
 def botresponse(player, kind, args=None, kwargs=None):  # pragma: no cover pylint: disable=unused-argument
     """If we need to pick up cards - pick up the best"""
     picked = []
-    for card in kwargs["cardsrc"]:
-        if card.name == "Province":
+    for prompt, cardname in args:
+        if cardname == "Province":
             picked.append((6, "Province"))
-        elif card.name == "Gold":
+        elif cardname == "Gold":
             picked.append((5, "Gold"))
-        elif card.name == "Duchy":
+        elif cardname == "Duchy":
             picked.append((4, "Duchy"))
-        elif card.name == "Silver":
+        elif cardname == "Silver":
             picked.append((3, "Silver"))
-        elif card.name == "Estate":
+        elif cardname == "Estate":
             picked.append((2, "Estate"))
-        elif card.name == "Copper":
+        elif cardname == "Copper":
             picked.append((1, "Copper"))
     picked.sort()
-    return [picked[-1][1]]
+    return picked[-1][1]
 
 
 ###############################################################################
