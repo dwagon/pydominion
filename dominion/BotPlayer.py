@@ -106,7 +106,7 @@ class BotPlayer(Player):
             mod = inspect.getmodule(rec[0])
             assert mod is not None
             mod_name = mod.__name__.replace("dominion.", "")
-            if mod_name not in ("BotPlayer", "Player", "__main__"):
+            if mod_name not in ("BotPlayer", "Player", "player_parts.choices", "__main__"):
                 mod = inspect.getmodule(rec[0])
                 return mod
         return None

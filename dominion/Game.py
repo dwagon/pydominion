@@ -120,6 +120,8 @@ class Game:
     ###########################################################################
     def assign_trait(self, trait: str, card_pile: str) -> None:
         """Assign the trait to the card pile"""
+        if old_pile := self.traits[trait].card_pile:
+            self.card_piles[old_pile].trait = None
         self.card_piles[card_pile].trait = trait
         self.traits[trait].card_pile = card_pile
 

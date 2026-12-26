@@ -28,8 +28,7 @@ class Card_Militia(Card.Card):
 ###############################################################################
 def botresponse(player, kind, args=None, kwargs=None):  # pragma: no cover, pylint: disable=unused-argument
     """Discard down to 3"""
-    numtodiscard = len(player.piles[Piles.HAND]) - 3
-    return player.pick_to_discard(numtodiscard)
+    return player.pick_to_discard(len(player.piles[Piles.HAND]) - 3)
 
 
 ###############################################################################
