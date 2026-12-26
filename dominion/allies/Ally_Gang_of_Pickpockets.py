@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Gang_of_Pickpockets"""
+"""https://wiki.dominionstrategy.com/index.php/Gang_of_Pickpockets"""
 
 import unittest
 
@@ -19,7 +19,7 @@ class Ally_Gang_Pickpockets(Ally.Ally):
             player.plr_discard_down_to(4)
             return
         choice = player.plr_choose_options(
-            "Spend a favor or discard down to 4",
+            "Spend a favor or discard down to 4?",
             ("Spend favor", True),
             ("Discard down to 4", False),
         )
@@ -31,8 +31,10 @@ class Ally_Gang_Pickpockets(Ally.Ally):
 
 ###############################################################################
 def botresponse(player, kind, args=None, kwargs=None):  # pragma: no cover
+    # Use a favor if we have one
+    # Could be smarter by evaluating if we have a card we can safely discard
     if kind == "choices":
-        return False
+        return player.favors.get() > 0
     num_to_discard = len(player.piles[Piles.HAND]) - 4
     return player.pick_to_discard(num_to_discard)
 
