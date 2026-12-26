@@ -25,6 +25,8 @@ class Ally_Coastal_Haven(Ally.Ally):
             return {}
         if HAVEN not in player.specials:
             player.specials[HAVEN] = PlayArea.PlayArea("Coastal Haven", initial=[])
+        if player.piles[Piles.HAND].size() == 0:
+            return {}
         cards = player.card_sel(
             num=player.favors.get(), prompt="Spend a favor per card to keep in hand for next turn", cardsrc=Piles.HAND
         )
