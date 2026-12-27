@@ -2,6 +2,7 @@
 """http://wiki.dominionstrategy.com/index.php/Silver_Mine"""
 
 import unittest
+
 from dominion import Game, Card, Piles
 
 
@@ -18,8 +19,8 @@ class Card_SilverMine(Card.Card):
         self.cost = 5
 
     def special(self, game, player):
-        cost = player.card_cost(self)
-        player.plr_gain_card(cost, destination=Piles.HAND)
+        cost = player.card_cost(self) - 1
+        player.plr_gain_card(cost, types={Card.CardType.TREASURE: True}, destination=Piles.HAND)
 
 
 ###############################################################################
@@ -27,18 +28,18 @@ class Test_SilverMine(unittest.TestCase):
     """Test Silver Mine"""
 
     def setUp(self):
-        self.g = Game.TestGame(numplayers=1, initcards=["Silver Mine", "Moat"])
+        self.g = Game.TestGame(numplayers=1, initcards=["Silver Mine"])
         self.g.start_game()
         self.plr = self.g.player_list()[0]
         self.card = self.g.get_card_from_pile("Silver Mine")
 
-    def test_gaincard(self):
+    def test_gain_card(self):
         """Gain a card"""
         self.plr.piles[Piles.HAND].set("Copper", "Gold", "Estate")
         self.plr.add_card(self.card, Piles.HAND)
-        self.plr.test_input = ["Get Moat"]
+        self.plr.test_input = ["Get Silver"]
         self.plr.play_card(self.card)
-        self.assertIn("Moat", self.plr.piles[Piles.HAND])
+        self.assertIn("Silver", self.plr.piles[Piles.HAND])
 
 
 ###############################################################################
