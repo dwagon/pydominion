@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Tide_Pools"""
+"""https://wiki.dominionstrategy.com/index.php/Tide_Pools"""
 
 import unittest
 
@@ -17,7 +17,7 @@ class Card_Tide_Pools(Card.Card):
         self.desc = "+3 Cards; +1 Action; At the start of your next turn, discard 2 cards."
         self.name = "Tide Pools"
         self.cards = 3
-        self.actions = 2
+        self.actions = 1
         self.cost = 4
 
     def duration(self, game, player):

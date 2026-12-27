@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+"""https://wiki.dominionstrategy.com/index.php/Save"""
 
 import unittest
 
@@ -13,6 +14,7 @@ class Event_Save(Event.Event):
         self.desc = """+1 Buy. Once per turn: Set aside a card from your hand, and put it into your hand
             at end of turn (after drawing)."""
         self.name = "Save"
+        self.buys = 1
         self.cost = 1
 
     def special(self, game, player):

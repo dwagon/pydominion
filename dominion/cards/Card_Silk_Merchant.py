@@ -1,6 +1,8 @@
 #!/usr/bin/env python
+"""https://wiki.dominionstrategy.com/index.php/Silk_Merchant"""
 
 import unittest
+
 from dominion import Game, Card, Piles, Player, OptionKeys
 
 
@@ -13,20 +15,17 @@ class Card_SilkMerchant(Card.Card):
         self.desc = """+2 Cards; +1 Buy; When you gain or trash this, +1 Coffers and +1 Villager."""
         self.name = "Silk Merchant"
         self.cards = 2
+        self.buys = 1
         self.cost = 4
 
     ###########################################################################
-    def hook_gain_this_card(
-        self, game: Game.Game, player: Player.Player
-    ) -> dict[OptionKeys, str]:
+    def hook_gain_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, str]:
         player.villagers.add(1)
         player.coffers.add(1)
         return {}
 
     ###########################################################################
-    def hook_trash_this_card(
-        self, game: Game.Game, player: Player.Player
-    ) -> dict[OptionKeys, str]:
+    def hook_trash_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, str]:
         player.villagers.add(1)
         player.coffers.add(1)
         return {}

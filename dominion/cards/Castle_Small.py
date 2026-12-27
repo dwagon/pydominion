@@ -1,4 +1,5 @@
 #!/usr/bin/env python
+"""https://wiki.dominionstrategy.com/index.php/Small_Castle"""
 
 import unittest
 
@@ -18,7 +19,6 @@ class Card_SmallCastle(CastleCard):
         self.base = Card.CardExpansion.EMPIRES
         self.cost = 5
         self.desc = "Trash this or a Castle from your hand. If you do, gain a Castle. 2VP"
-        self.coin = 1
         self.name = "Small Castle"
         self.victory = 2
         self.pile = "Castles"

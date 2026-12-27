@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/The_Earth%27s_Gift"""
+
 import unittest
 
 from dominion import Boon
@@ -18,7 +19,6 @@ class Boon_Earths_Gift(Boon.Boon):
         self.desc = "You may discard a Treasure to gain a card costing up to 4"
         self.name = "The Earth's Gift"
         self.purchasable = False
-        self.coin = 2
 
     def special(self, game, player):
         treasures = [c for c in player.piles[Piles.HAND] if c.isTreasure()]
@@ -54,7 +54,6 @@ class Test_Earths_Gift(unittest.TestCase):
         self.plr.test_input = ["Discard Copper", "Get Silver"]
         self.plr.play_card(self.card)
         try:
-            self.assertEqual(self.plr.coins.get(), 2 + 2)  # Boon + Bard
             self.assertIsNotNone(self.plr.piles[Piles.DISCARD]["Silver"])
             self.assertIsNotNone(self.plr.piles[Piles.DISCARD]["Copper"])
         except AssertionError:  # pragma: no cover
