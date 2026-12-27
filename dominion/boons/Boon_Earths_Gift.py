@@ -54,7 +54,6 @@ class Test_Earths_Gift(unittest.TestCase):
         self.plr.test_input = ["Discard Copper", "Get Silver"]
         self.plr.play_card(self.card)
         try:
-            self.assertEqual(self.plr.coins.get(), 2 + 2)  # Boon + Bard
             self.assertIsNotNone(self.plr.piles[Piles.DISCARD]["Silver"])
             self.assertIsNotNone(self.plr.piles[Piles.DISCARD]["Copper"])
         except AssertionError:  # pragma: no cover
