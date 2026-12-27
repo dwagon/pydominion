@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Sea_Trade"""
+
 import unittest
 
 from dominion import Card, Game, Piles, Event, Player
@@ -41,13 +42,18 @@ class TestSea_Trade(unittest.TestCase):
         self.plr.piles[Piles.DECK].set("Silver", "Gold", "Province")
         self.plr.piles[Piles.PLAYED].set("Moat", "Moat")
         self.plr.piles[Piles.HAND].set("Copper", "Estate", "Duchy")
+        trash_size = self.g.trash_pile.size()
         hand_size = len(self.plr.piles[Piles.HAND])
         self.plr.coins.set(4)
         self.plr.test_input = ["Trash Estate", "Trash Copper", "Finish"]
         self.plr.perform_event(self.card)
-        self.assertIn("Estate", self.g.trash_pile)
-        self.assertEqual(len(self.g.trash_pile), 2)
-        self.assertEqual(len(self.plr.piles[Piles.HAND]), hand_size - 2 + 2)
+        try:
+            self.assertIn("Estate", self.g.trash_pile)
+            self.assertEqual(self.g.trash_pile.size(), trash_size + 2)
+            self.assertEqual(len(self.plr.piles[Piles.HAND]), hand_size - 2 + 2)
+        except AssertionError:
+            self.g.print_state()
+            raise
 
 
 ###############################################################################
