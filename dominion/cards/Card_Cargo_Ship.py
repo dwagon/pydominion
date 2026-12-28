@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Cargo_Ship"""
+
 import unittest
 from typing import Any
 
@@ -23,7 +24,7 @@ class Card_CargoShip(Card.Card):
 
     ###########################################################################
     def hook_gain_card(self, game: Game.Game, player: Player.Player, card: Card.Card) -> dict[OptionKeys, Any]:
-        if self.location != Piles.DURATION:  # Only works if played this turn
+        if self.location != Piles.DURATION or player != game.current_player:  # Only works if played this turn
             return {}
         if card.location == Piles.SPECIAL:  # Card already moved
             return {}
