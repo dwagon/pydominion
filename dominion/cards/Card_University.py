@@ -7,7 +7,7 @@ from dominion import Game, Card, Piles, Player
 
 
 class Card_University(Card.Card):
-    """Uniersity"""
+    """Univ ersity"""
 
     def __init__(self) -> None:
         Card.Card.__init__(self)
@@ -34,6 +34,7 @@ class TestUniversity(unittest.TestCase):
             numplayers=1,
             initcards=["University"],
             badcards=[
+                "Animal Farm",
                 "Berserker",
                 "Blessed Village",
                 "Cursed Village",
