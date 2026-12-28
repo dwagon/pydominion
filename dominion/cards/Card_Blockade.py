@@ -30,14 +30,17 @@ class Card_Blockade(Card.Card):
         """Gain a card costing up to $4, setting it aside."""
         if self.uuid not in player.specials:
             player.specials[self.uuid] = PlayArea.PlayArea(name="Blockade")
-        player.plr_gain_card(4, destination=player.specials[self.uuid])
-        player.secret_count += 1
+        special_area = player.specials[self.uuid]
+        num_in_special = len(special_area)
+        player.plr_gain_card(4, destination=special_area)
+        # Because cards can be moved elsewhere due to other interactions, only count the ones that arrive
+        player.secret_count += len(special_area) - num_in_special
 
     def duration(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, str]:
         """At the start of your next turn, put it into your hand"""
-        if player.specials[self.uuid]:
-            player.move_card(player.specials[self.uuid].next_card(), Piles.HAND)
-            del player.specials[self.uuid]
+        area = player.specials.pop(self.uuid, None)
+        while area:
+            player.move_card(area.next_card(), Piles.HAND)
             player.secret_count -= 1
         return {}
 
@@ -86,6 +89,27 @@ class TestBlockade(unittest.TestCase):
         self.plr.start_turn()
         self.assertIn("Silver", self.plr.piles[Piles.HAND])
         self.assertNotIn(self.card.uuid, self.plr.specials)
+
+    def _play_and_return(self, picks: list[str]) -> int:
+        """Play Blockade once per pick, take a new turn, return the change in card count"""
+        self.plr.add_card(self.card, Piles.HAND)
+        before = self.g.count_cards()
+        for pick in picks:
+            self.plr.test_input = [pick]
+            self.plr.play_card(self.card, cost_action=False)
+        self.plr.end_turn()
+        self.plr.start_turn()
+        return self.g.count_cards() - before
+
+    def test_gain_nothing(self) -> None:
+        """Declining the gain doesn't create a phantom card"""
+        self.assertEqual(self._play_and_return(["finish"]), 0)
+
+    def test_played_twice(self) -> None:
+        """Both set-aside cards come back"""
+        self.assertEqual(self._play_and_return(["Get Silver -", "Get Silver -"]), 0)
+        self.assertEqual(sum(card.name == "Silver" for card in self.plr.piles[Piles.HAND]), 2)
+        self.assertEqual(self.plr.secret_count, 0)
 
 
 ###############################################################################
