@@ -36,6 +36,8 @@ class ScoringMixin(PlayerBase):
             score[state.name] = score.get(state.name, 0) + state.victory
         if self.game.ally:
             score[self.game.ally.name] = self.game.ally.special_score(self.game, self.as_player)
+        for project in self.projects:
+            score[project.name] = score.get(project.name, 0) + project.special_score(self.game, self.as_player)
         score.update(self.score)
         return score
 
