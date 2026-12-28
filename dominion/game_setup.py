@@ -491,6 +491,7 @@ def check_card_requirements(game: "Game") -> None:
         + list(game.hexes)
         + list(game.boons)
         + list(game.landmarks.values())
+        + list(game.projects.values())
         + [game.inactive_prophecy]
     )
     if game.ally:
