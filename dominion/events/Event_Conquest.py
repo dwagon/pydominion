@@ -2,7 +2,7 @@
 
 import unittest
 
-from dominion import Card, Game, Piles, Event
+from dominion import Card, Game, Piles, Event, NoCardException
 
 
 ###############################################################################
@@ -16,7 +16,11 @@ class Event_Conquest(Event.Event):
 
     def special(self, game, player):
         for _ in range(2):
-            player.gain_card("Silver")
+            try:
+                player.gain_card("Silver")
+            except NoCardException:
+                player.output("No more Silver")
+                break
         sc = 0
         for card in player.stats["gained"]:
             if card.name == "Silver":

@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """Tests for Card class"""
+
 import unittest
 
 from dominion import Game, Piles
@@ -55,7 +56,7 @@ class TestIsCard(unittest.TestCase):
         self.assertFalse(moat.isTreasure())
 
     def test_isCurse(self) -> None:
-        """Test isTreasure"""
+        """Test isCurse"""
         g = Game.TestGame(numplayers=1, initcards=["Curse", "Moat"])
         g.start_game()
         curse = g.get_card_from_pile("Curse")

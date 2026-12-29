@@ -1,7 +1,8 @@
 #!/usr/bin/env python
-""" http://wiki.dominionstrategy.com/index.php/Sentry """
+"""https://wiki.dominionstrategy.com/index.php/Sentry"""
 
 import unittest
+
 from dominion import Game, Card, Piles, Player, NoCardException
 
 
@@ -26,23 +27,20 @@ class Card_Sentry(Card.Card):
                 cards.append(player.next_card())
             except NoCardException:
                 continue
-        player.output(
-            "Look at the top two cards of your deck. Trash, discard or move to deck"
-        )
-        player.output(f"Trash any/all of {self.names(cards)}")
+        player.output("Look at the top two cards of your deck. Trash, discard or move to deck")
+        player.output(f"Trash any/all of {names(cards)}")
         to_trash = player.plr_trash_card(cardsrc=cards, num=2)
         cards = [_ for _ in cards if _ and _ not in to_trash]
         if not cards:
             return
-        player.output(f"Discard any/all of {self.names(cards)}")
+        player.output(f"Discard any/all of {names(cards)}")
         to_discard = player.plr_discard_cards(cardsrc=cards, num=2)
-        if to_deck := [
-            player.add_card(_, Piles.DECK) for _ in cards if _ not in to_discard
-        ]:
-            player.output(f"Moving {self.names(to_deck)} to the deck")
+        if to_deck := [player.add_card(_, Piles.DECK) for _ in cards if _ not in to_discard]:
+            player.output(f"Moving {names(to_deck)} to the deck")
 
-    def names(self, cards: list[Card.Card]) -> str:
-        return ", ".join([_.name for _ in cards if _ is not None])
+
+def names(cards: list[Card.Card]) -> str:
+    return ", ".join([_.name for _ in cards if _ is not None])
 
 
 ###############################################################################
