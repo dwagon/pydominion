@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Curse"""
+
 import unittest
 
 from dominion import Game, Card, Piles, Player
@@ -33,7 +34,10 @@ class Card_Curse(Card.Card):
 
     def setup(self, game: Game.Game) -> None:
         if "Charlatan" in game.card_piles:
-            self.cardtype = [Card.CardType.VICTORY, Card.CardType.TREASURE]
+            self.cardtype = [
+                Card.CardType.CURSE,
+                Card.CardType.TREASURE,
+            ]
             self.desc = "-1 VP; +$1"
 
 

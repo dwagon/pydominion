@@ -1,5 +1,6 @@
 #!/usr/bin/env python
 """https://wiki.dominionstrategy.com/index.php/Treasure_Map"""
+
 import unittest
 
 from dominion import Game, Card, Piles, Player
@@ -21,14 +22,13 @@ class Card_Treasure_Map(Card.Card):
 
     def special(self, game: "Game.Game", player: "Player.Player") -> None:
         player.trash_card(self)
-        tmaps = [_ for _ in player.piles[Piles.HAND] if _.name == "Treasure Map"][:1]
+        tmaps = [_ for _ in player.piles[Piles.HAND] if _.name == self.name][:1]
         if not tmaps:
             return
-        t = player.plr_trash_card(
+        if player.plr_trash_card(
             prompt="If you trash another treasure map you can get 4 golds",
             cardsrc=tmaps,
-        )
-        if t:
+        ):
             player.output("Gaining 4 Gold")
             for _ in range(4):
                 player.gain_card("Gold", destination=Piles.TOPDECK)

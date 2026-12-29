@@ -1,6 +1,6 @@
 #!/usr/bin/env python
-""" https://wiki.dominionstrategy.com/index.php/Cursed_Village"""
-import contextlib
+"""https://wiki.dominionstrategy.com/index.php/Cursed_Village"""
+
 import unittest
 from typing import Any
 
@@ -20,12 +20,13 @@ class Card_CursedVillage(Card.Card):
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
         while player.piles[Piles.HAND].size() < 6:
-            with contextlib.suppress(NoCardException):
+            try:
                 player.pickup_card()
+            except NoCardException:
+                player.output("No more cards")
+                break
 
-    def hook_gain_this_card(
-        self, game: Game.Game, player: Player.Player
-    ) -> dict[OptionKeys, Any]:
+    def hook_gain_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, Any]:
         player.receive_hex()
         return {}
 

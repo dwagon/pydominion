@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Charlatan"""
+"""https://wiki.dominionstrategy.com/index.php/Charlatan"""
 
 import unittest
 
@@ -53,6 +53,7 @@ class Test_Charlatan(unittest.TestCase):
         self.plr.add_card(curse, Piles.HAND)
         coins = self.plr.coins.get()
         self.plr.play_card(curse)
+        self.assertTrue(curse.isCurse())
         self.assertEqual(self.plr.coins.get(), coins + 1)
 
 

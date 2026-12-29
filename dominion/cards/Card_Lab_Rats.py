@@ -25,8 +25,8 @@ class Card_LabRats(Card.Card):
     def hook_trash_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, Any]:
         """When you trash this other than in Clean-up, play it."""
         if player.phase != Phase.CLEANUP:
-            player.play_card(self, cost_action=False)
             player.output("Lab Rats gets played instead of trashing")
+            player.play_card(self, cost_action=False)
             return {OptionKeys.TRASH: False}
         return {}
 

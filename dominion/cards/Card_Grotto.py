@@ -3,7 +3,7 @@
 
 import unittest
 
-from dominion import Card, Game, PlayArea, Piles, Player, OptionKeys
+from dominion import Card, Game, PlayArea, Piles, Player, OptionKeys, NoCardException
 
 GROTTO = "grotto"
 
@@ -44,7 +44,11 @@ class Card_Grotto(Card.Card):
             player.specials[GROTTO].remove(card)
             player.discard_card(card)
             player.secret_count -= 1
-            player.pickup_card()
+            try:
+                player.pickup_card()
+            except NoCardException:
+                player.output("No more cards")
+                continue
         return {}
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Trail"""
+"""https://wiki.dominionstrategy.com/index.php/Trail"""
 
 import unittest
 from typing import Optional, Union
@@ -37,7 +37,7 @@ class Card_Trail(Card.Card):
 
     def hook_trash_this_card(self, game: Game.Game, player: Player.Player) -> dict[OptionKeys, str]:
         if want_to_play(player):
-            player.play_card(self, cost_action=False)
+            player.play_card(self, cost_action=False, move_card=False)
         return {}
 
 

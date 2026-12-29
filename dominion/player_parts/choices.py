@@ -19,7 +19,7 @@ class ChoicesMixin(PlayerBase):
         self,
         num: int = 1,
         anynum: bool = False,
-        cardsrc: Piles | PlayArea = Piles.HAND,
+        cardsrc: Piles | PlayArea | list[Card] = Piles.HAND,
         **kwargs: Any,
     ) -> list[Card]:
         """Ask player to trash num cards"""

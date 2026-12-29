@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""http://wiki.dominionstrategy.com/index.php/Overlord"""
+"""https://wiki.dominionstrategy.com/index.php/Overlord"""
 
 import unittest
 
@@ -23,8 +23,8 @@ class Card_Overlord(Card.Card):
         cards = [_ for _ in player.cards_under(5) if _.isAction() and not _.isCommand()]
         if opts := [(f"Play {_}", _) for _ in cards]:
             choice = player.plr_choose_options("Play which action card from supply?", *opts)
-            player.play_card(choice, discard=False, cost_action=False)
-            player.move_card(choice, Piles.CARDPILE)
+            player.play_card(choice, discard=False, cost_action=False, move_card=False)
+            # player.move_card(choice, Piles.CARDPILE)
 
 
 ###############################################################################

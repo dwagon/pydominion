@@ -2,7 +2,7 @@
 
 import unittest
 
-from dominion import Game, Card, Piles, Player
+from dominion import Game, Card, Piles, Player, NoCardException
 
 
 ###############################################################################
@@ -20,8 +20,11 @@ class Card_Tormentor(Card.Card):
 
     def special(self, game: Game.Game, player: Player.Player) -> None:
         if player.piles[Piles.PLAYED].size() == 1:  # Include this card
-            player.gain_card("Imp")
-            player.output("Gained an Imp")
+            try:
+                player.gain_card("Imp")
+                player.output("Gained an Imp")
+            except NoCardException:
+                player.output("No more Imps")
         else:
             for pl in player.attack_victims():
                 player.output(f"Hexed {pl.name}")
