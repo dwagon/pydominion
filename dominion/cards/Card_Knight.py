@@ -78,8 +78,9 @@ class KnightCard(Card.Card):
             if card.cost in (3, 4, 5, 6):
                 cards.append(card)
             else:
-                victim.output(f"{player.name}'s {self} discarded your {card}")
+                victim.output(f"{player}'s {self} discarded your {card}")
                 victim.discard_card(card)
+
         if not cards:
             return
         player.output(f'Looking at {", ".join([_.name for _ in cards])}')
@@ -87,18 +88,18 @@ class KnightCard(Card.Card):
         trash = victim.plr_trash_card(
             cardsrc=cards,
             force=True,
-            prompt=f"{player.name}'s {self} trashes one of your cards",
+            prompt=f"{player}'s {self} trashes one of your cards",
         )
         to_trash = trash[0]
-        player.output(f"{victim.name} trashed a {to_trash}")
+        player.output(f"{victim} trashed a {to_trash}")
 
         if to_trash.isKnight():
-            player.output(f"{victim.name} trashed a knight: {to_trash} - trashing your {self}")
+            player.output(f"{victim} trashed a knight: {to_trash} - trashing your {self}")
             player.trash_card(self)
 
         for card in cards:
             if card != to_trash:
-                victim.output(f"{player.name}'s {self} discarded your {card}")
+                victim.output(f"{player}'s {self} discarded your {card}")
                 victim.discard_card(card)
 
 
