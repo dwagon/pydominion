@@ -25,7 +25,11 @@ class Card_Knight(Card.Card):
 ###############################################################################
 def botresponse(player, kind, args=None, kwargs=None):  # pragma: no coverage, pylint: disable=unused-argument
     """Discard 2"""
-    return player.pick_to_discard(2)
+    if len(kwargs["cardsrc"]) == 1:
+        return kwargs["cardsrc"]
+    cards_to_lose = {card.cost: card for card in kwargs["cardsrc"]}
+    cheapest_card = sorted(cards_to_lose.values(), reverse=True)[0]
+    return [cheapest_card]
 
 
 ###############################################################################
